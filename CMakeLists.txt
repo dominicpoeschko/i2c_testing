@@ -341,16 +341,22 @@ endforeach()
 # The combo (src/Combo.hpp): the bench firmware with the USB stress device of usb_playground next to the bus and a
 # worker on core 1, so one image exercises I2C, USB and logging from both cores at once. `usbstress tty --board feather`
 # drives its USB side, scripts/combo_check.py judges its log. The Feather only (the RP2350's two cores, TIMER0 as the
-# log clock both cores read); it takes the stress device's sources from a usb_playground checkout next to this one.
+# log clock both cores read); it takes the stress device's sources from a usb_playground checkout next to this one and
+# is left out without it.
 set(_combo_variants)
+set(_combo OFF)
 if(I2C_TESTING_BOARD STREQUAL "feather")
     set(I2C_TESTING_USB_PLAYGROUND_ROOT
         "${CMAKE_CURRENT_LIST_DIR}/../usb_playground"
         CACHE PATH "the usb_playground checkout the combo takes its USB stress device from")
+    set(_combo ON)
     if(NOT EXISTS "${I2C_TESTING_USB_PLAYGROUND_ROOT}/src/StressApp.hpp")
-        message(FATAL_ERROR "I2C_TESTING_USB_PLAYGROUND_ROOT is not a usb_playground checkout: "
-                            "${I2C_TESTING_USB_PLAYGROUND_ROOT}")
+        set(_combo OFF)
+        message(STATUS "i2c_testing: combo left out, no usb_playground checkout at "
+                       "'${I2C_TESTING_USB_PLAYGROUND_ROOT}' (I2C_TESTING_USB_PLAYGROUND_ROOT)")
     endif()
+endif()
+if(_combo)
     kvasir_executable_variants(
         combo
         CONFIG_HEADER

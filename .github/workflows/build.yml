@@ -21,6 +21,13 @@ jobs:
       - name: Configure git safe directory
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
+      # the drawing library next to this repository, where CMakeLists.txt looks for it; the font encoder it brings along
+      # (mcufont) needs freetype and the faces of cmake/fonts.cmake, which the image has not
+      - name: gfx and its fonts
+        run: |
+          pacman -Syu --noconfirm --disable-download-timeout --needed freetype2 ttf-dejavu
+          git clone --quiet --depth 1 https://github.com/dominicpoeschko/gfx.git ../gfx
+
       # the bench script's own checks (which lines are "this run" on a Kvasir probe and on a J-Link, which printer a
       # flush may stop): made-up trees, no board, no printer
       - name: hwtest.py self-test
