@@ -60,6 +60,9 @@ jobs:
 
   release:
     runs-on: ubuntu-latest
+    # a repository's workflow token only reads by default; this job creates the release
+    permissions:
+      contents: write
     needs: build_firmware
     if: github.ref == 'refs/heads/master'
 
