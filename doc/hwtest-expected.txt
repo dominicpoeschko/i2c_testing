@@ -1,0 +1,69 @@
+# The parts that are wired on the bench: `<segment> <chip name>` as the HWTEST lines give them.
+# scripts/hwtest.py --expect turns a SKIP of one of these into a FAIL -- a cable that fell out is
+# a failure, a board that was never plugged in is not. Written from the run of 2026-09-18; since
+# 2026-09-19 all 56 parts are wired, and the former front chain is the tail of channel 0
+# (bench-wiring.md section 2), so its parts are `0`, not `U`.
+
+2 TMP117
+6 LSM6DSO
+0 AT24Cxx
+U TCA9548A
+0 MCP23017
+0 BH1750
+0 SSD1315
+0 VEML6030
+0 TSL2591
+0 APDS-9960
+0 LTR-507ALS
+0 LTR390
+0 HTU21D
+1 AS7341
+1 VL53L1X
+1 OPT4048
+1 TMP119
+1 INA3221
+1 SSD1306
+2 SHT4x
+2 SHTC3
+2 AHT20
+2 DPS310
+2 MCP9808
+2 LCD1602
+3 MCP47A1
+3 ADS1115
+3 MCP4018
+3 INA219
+3 easyC slider
+3 SHT4x
+3 MPU6050
+4 ADS1015
+4 INA228
+4 easyC rotary
+4 DS3502
+4 MCP3221
+5 ADS1219
+5 SHT3x
+5 SSD1306
+5 DHT20
+6 IIS2DULPX
+6 AS5600
+6 TLV493D
+6 MPR121
+6 INA237
+7 LSM303AGR-A
+7 LSM303AGR-M
+7 SSD1315
+7 PCA9956B
+7 LCD2004
+
+# Declared in ApplicationConfig.hpp, not cabled yet (2026-09-16 boards): move up once they are.
+# U RV-8803
+# U SAM-M8Q
+# 5 NAU7802
+# 5 CY8CMBR3102
+# 7 TMAG5273
+0 RV-8803
+0 SAM-M8Q
+5 NAU7802
+5 CY8CMBR3102
+7 TMAG5273

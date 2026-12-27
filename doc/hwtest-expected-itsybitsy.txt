@@ -1,0 +1,30 @@
+# The parts the ItsyBitsy M0's list drives (src/benches/itsybitsy.hpp), as the HWTEST lines
+# name them: `<segment> <chip name>`. scripts/hwtest.py --expect turns a SKIP of one of these
+# into a FAIL -- a cable that fell out is a failure, a board that was never plugged in is not.
+# (A part that is there emits no `present` line at all, only its checks; the SKIP this catches
+# is the one Generic.hpp writes when nothing answers the address.)
+#
+# The rest of the bench is on the same wire and answers the boot scan. This firmware does not
+# drive it, and the scan check does not count those answers against it (BenchParts.hpp
+# `PartialBench`). doc/hwtest-expected.txt is the whole bench, for board=feather.
+#
+#   just board=itsybitsy hwtest auto --variant hwtest_sanitize \
+#       --expect doc/hwtest-expected-itsybitsy.txt
+#
+# Written from the run of 2026-09-20 23:52: 141 checks, all passed.
+
+2 SHT4x
+3 SHT4x
+2 TMP117
+2 MCP9808
+2 DPS310
+3 MPU6050
+3 INA219
+3 ADS1115
+3 MCP4018
+3 MCP47A1
+2 LCD1602
+U TCA9548A
+2 SHTC3
+2 AHT20
+3 easyC slider
